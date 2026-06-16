@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>OSCAR ANTI-LACRAÇÃO 2026 — Linhagem Geek</title>
+<meta name="description" content="A premiação votada pelo Esquadrão Nerdola. Vote nos vencedores por categoria e veja o resultado ao vivo." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="OSCAR ANTI-LACRAÇÃO 2026" />
+<meta property="og:description" content="Chega de júri marrento. Aqui quem premia é o Esquadrão Nerdola. Vote ao vivo!" />
+<meta property="og:locale" content="pt_BR" />
+<meta name="theme-color" content="#0a0705" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="OSCAR ANTI-LACRAÇÃO 2026" />
+<meta name="twitter:description" content="Chega de júri marrento. Aqui quem premia é o Esquadrão Nerdola. Vote ao vivo!" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Barlow+Condensed:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#0a0705;
+    --ink:#120c08;
+    --wine:#2a0d10;
+    --gold:#e9c46a;
+    --gold-deep:#c08a2d;
+    --gold-bright:#ffe9a8;
+    --cream:#f6ecd6;
+    --muted:#9a8a6e;
+    --red:#c0392b;
+    --shadow:0 30px 80px -20px rgba(0,0,0,.8);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:
+      radial-gradient(1200px 700px at 50% -10%, rgba(233,196,106,.18), transparent 60%),
+      radial-gradient(900px 600px at 90% 10%, rgba(192,57,43,.14), transparent 55%),
+      linear-gradient(180deg,#0a0705 0%, #14080a 55%, #0a0705 100%);
+    color:var(--cream);
+    font-family:'Barlow Condensed',sans-serif;
+    min-height:100vh;
+    overflow-x:hidden;
+  }
+  /* film grain */
+  body::after{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.05;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+
+  /* ===== TOP BAR ===== */
+  .topbar{
+    position:sticky;top:0;z-index:50;
+    backdrop-filter:blur(10px);
+    background:linear-gradient(180deg, rgba(10,7,5,.92), rgba(10,7,5,.6));
+    border-bottom:1px solid rgba(233,196,106,.18);
+  }
+  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:18px}
+  .brand{display:flex;align-items:center;gap:11px;font-family:'Cinzel';font-weight:700;letter-spacing:.06em}
+  .brand .statue{font-size:22px;filter:drop-shadow(0 2px 6px rgba(233,196,106,.6))}
+  .brand b{color:var(--gold-bright);font-size:15px}
+  .brand span{color:var(--muted);font-weight:500;font-size:11px;letter-spacing:.25em;text-transform:uppercase}
+  .live{display:flex;align-items:center;gap:9px;font-size:14px;letter-spacing:.04em}
+  .live .dot{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 rgba(192,57,43,.6);animation:pulse 1.6s infinite}
+  .live b{color:var(--gold-bright);font-variant-numeric:tabular-nums;font-size:16px}
+  .live small{color:var(--muted);text-transform:uppercase;letter-spacing:.2em;font-size:10px}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(192,57,43,.6)}70%{box-shadow:0 0 0 10px rgba(192,57,43,0)}100%{box-shadow:0 0 0 0 rgba(192,57,43,0)}}
+
+  /* ===== HERO ===== */
+  .hero{position:relative;text-align:center;padding:78px 0 56px;overflow:hidden}
+  .hero .spot{position:absolute;inset:0;background:radial-gradient(600px 380px at 50% 0%, rgba(233,196,106,.22), transparent 60%);pointer-events:none}
+  .kicker{font-family:'Cinzel';letter-spacing:.4em;font-size:12px;color:var(--gold);text-transform:uppercase;opacity:0;animation:rise .8s .1s forwards}
+  .hero h1{
+    font-family:'Cinzel';font-weight:900;line-height:.92;margin:14px 0 6px;
+    font-size:clamp(46px,9vw,108px);
+    background:linear-gradient(180deg,#fff6df 0%, var(--gold) 42%, var(--gold-deep) 78%, #7a521a 100%);
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+    text-shadow:0 2px 0 rgba(0,0,0,.2);
+    filter:drop-shadow(0 14px 26px rgba(0,0,0,.6));
+    opacity:0;animation:rise .9s .22s forwards;
+  }
+  .hero .year{
+    font-family:'Cinzel';font-weight:700;font-size:clamp(20px,3vw,30px);letter-spacing:.5em;
+    color:var(--gold-bright);margin-left:.5em;opacity:0;animation:rise .9s .34s forwards;
+  }
+  .hero .sub{margin:20px auto 0;max-width:620px;color:#d9c9a6;font-size:19px;letter-spacing:.02em;opacity:0;animation:rise .9s .46s forwards}
+  .hero .sub b{color:var(--gold-bright);font-weight:600}
+  .cta{margin-top:30px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap;opacity:0;animation:rise .9s .58s forwards}
+  .btn{
+    font-family:'Barlow Condensed';font-weight:700;text-transform:uppercase;letter-spacing:.14em;
+    font-size:16px;padding:14px 30px;border:none;border-radius:4px;cursor:pointer;transition:.25s;
+  }
+  .btn-gold{background:linear-gradient(180deg,var(--gold-bright),var(--gold-deep));color:#2a1a06;box-shadow:0 10px 30px -8px rgba(233,196,106,.6)}
+  .btn-gold:hover{transform:translateY(-2px);box-shadow:0 16px 36px -8px rgba(233,196,106,.8)}
+  .btn-ghost{background:transparent;color:var(--gold-bright);border:1px solid rgba(233,196,106,.45)}
+  .btn-ghost:hover{background:rgba(233,196,106,.1)}
+  @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+
+  .badges{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:34px;opacity:0;animation:rise .9s .7s forwards}
+  .badge{display:flex;align-items:center;gap:7px;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(233,196,106,.22);padding:8px 13px;border-radius:40px;background:rgba(233,196,106,.04)}
+  .badge i{font-style:normal}
+
+  /* ===== CATEGORY NAV ===== */
+  .section-label{display:flex;align-items:center;gap:18px;margin:14px 0 26px}
+  .section-label::before,.section-label::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,rgba(233,196,106,.4),transparent)}
+  .section-label span{font-family:'Cinzel';letter-spacing:.34em;text-transform:uppercase;color:var(--gold);font-size:13px;white-space:nowrap}
+
+  .tabs{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:34px}
+  .tab{
+    font-family:'Barlow Condensed';font-weight:600;text-transform:uppercase;letter-spacing:.08em;
+    font-size:15px;color:var(--muted);background:rgba(255,255,255,.02);
+    border:1px solid rgba(233,196,106,.16);padding:9px 16px;border-radius:4px;cursor:pointer;transition:.2s;
+    display:flex;align-items:center;gap:8px;
+  }
+  .tab .em{font-size:15px}
+  .tab:hover{color:var(--cream);border-color:rgba(233,196,106,.4)}
+  .tab.active{color:#2a1a06;background:linear-gradient(180deg,var(--gold-bright),var(--gold-deep));border-color:transparent;box-shadow:0 8px 22px -8px rgba(233,196,106,.6)}
+  .tab .done{display:none;font-size:12px}
+  .tab.voted .done{display:inline}
+
+  /* ===== BALLOT ===== */
+  .ballot-head{text-align:center;margin-bottom:8px}
+  .ballot-head h2{font-family:'Cinzel';font-weight:900;font-size:clamp(28px,4.4vw,44px);color:var(--gold-bright);letter-spacing:.02em}
+  .ballot-head p{color:var(--muted);letter-spacing:.18em;text-transform:uppercase;font-size:13px;margin-top:4px}
+  .ballot-head .total{color:var(--gold);font-variant-numeric:tabular-nums}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:18px;margin:30px 0 10px}
+  .card{
+    position:relative;border-radius:10px;overflow:hidden;cursor:pointer;
+    border:1px solid rgba(233,196,106,.18);background:#160d0a;
+    transition:transform .28s, box-shadow .28s, border-color .28s;
+    transform:translateY(14px);opacity:0;animation:cardIn .5s forwards;
+  }
+  @keyframes cardIn{to{transform:translateY(0);opacity:1}}
+  .card:hover{transform:translateY(-6px);border-color:rgba(233,196,106,.55);box-shadow:var(--shadow)}
+  .poster{height:230px;position:relative;display:flex;align-items:flex-end;padding:16px;
+    background:var(--bg, linear-gradient(160deg,#3a1f12,#0c0707));}
+  .poster::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 40%,rgba(0,0,0,.85));}
+  .poster .gen{position:absolute;top:12px;left:12px;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-bright);background:rgba(0,0,0,.45);border:1px solid rgba(233,196,106,.3);padding:4px 8px;border-radius:30px;z-index:2}
+  .poster h3{position:relative;z-index:2;font-family:'Cinzel';font-weight:700;font-size:21px;line-height:1.02;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+  .poster .who{position:relative;z-index:2}
+  .poster .who h3{font-size:23px}
+  .poster .who em{position:relative;z-index:2;display:block;font-style:italic;color:var(--gold);font-size:14px;margin-top:3px;letter-spacing:.02em}
+  .meta{padding:13px 15px 15px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .meta .vote{font-family:'Barlow Condensed';font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:13.5px;color:var(--gold-bright);display:flex;align-items:center;gap:7px}
+  .meta .vote .ic{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--gold);display:grid;place-items:center;font-size:12px;transition:.2s}
+  .card:hover .meta .vote .ic{background:var(--gold);color:#2a1a06}
+  .meta .pct{font-family:'Cinzel';font-weight:700;font-size:18px;color:var(--gold);opacity:0;transition:.3s;font-variant-numeric:tabular-nums}
+
+  /* results revealed state */
+  .bar{height:5px;background:rgba(233,196,106,.12);position:relative;overflow:hidden}
+  .bar span{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,var(--gold-deep),var(--gold-bright));transition:width 1s cubic-bezier(.2,.8,.2,1)}
+  .ballot.revealed .pct{opacity:1}
+  .ballot.revealed .card{cursor:default}
+  .card.chosen{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold), 0 18px 50px -16px rgba(233,196,106,.55)}
+  .card.chosen .poster::after{content:"SEU VOTO";position:absolute;top:12px;right:12px;z-index:3;font-size:10px;letter-spacing:.18em;background:linear-gradient(180deg,var(--gold-bright),var(--gold-deep));color:#2a1a06;font-weight:700;padding:5px 9px;border-radius:30px}
+  .ballot.revealed .card:not(.chosen){opacity:.82}
+  .leader-tag{display:none}
+  .card.leader .leader-tag{display:inline-block;margin-left:7px;font-size:10px;letter-spacing:.14em;color:#2a1a06;background:var(--gold);padding:2px 7px;border-radius:20px;vertical-align:middle;font-family:'Barlow Condensed';font-weight:700}
+
+  /* toast */
+  .toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(120px);z-index:200;
+    background:linear-gradient(180deg,#1c130c,#0d0807);border:1px solid var(--gold);border-radius:50px;
+    padding:13px 24px;display:flex;align-items:center;gap:11px;box-shadow:var(--shadow);transition:transform .5s cubic-bezier(.2,.9,.2,1)}
+  .toast.show{transform:translateX(-50%) translateY(0)}
+  .toast .statue{font-size:22px}
+  .toast b{color:var(--gold-bright);font-family:'Cinzel';letter-spacing:.04em}
+  .toast small{display:block;color:var(--muted);text-transform:uppercase;letter-spacing:.16em;font-size:10px}
+
+  /* ===== PITCH STRIP ===== */
+  .pitch{margin:70px 0 30px;border-top:1px solid rgba(233,196,106,.18);border-bottom:1px solid rgba(233,196,106,.18);padding:46px 0;
+    background:radial-gradient(700px 300px at 50% 50%, rgba(233,196,106,.06), transparent)}
+
+  /* live leaderboard */
+  .board{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+  .lead{display:flex;align-items:center;gap:14px;border:1px solid rgba(233,196,106,.16);border-radius:10px;padding:14px 16px;
+    background:linear-gradient(180deg,rgba(255,255,255,.02),transparent);transition:.3s}
+  .lead .em{font-size:24px;flex-shrink:0}
+  .lead .info{flex:1;min-width:0}
+  .lead .cat{color:var(--gold);text-transform:uppercase;letter-spacing:.16em;font-size:10.5px;font-weight:600}
+  .lead .win{font-family:'Cinzel';color:var(--cream);font-size:17px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lead .lbar{height:4px;background:rgba(233,196,106,.12);border-radius:3px;margin-top:7px;overflow:hidden}
+  .lead .lbar span{display:block;height:100%;background:linear-gradient(90deg,var(--gold-deep),var(--gold-bright));transition:width .8s cubic-bezier(.2,.8,.2,1)}
+  .lead .pc{font-family:'Cinzel';font-weight:700;color:var(--gold-bright);font-size:22px;font-variant-numeric:tabular-nums;flex-shrink:0}
+
+  footer{text-align:center;padding:46px 0 60px;color:var(--muted);font-size:13px;letter-spacing:.08em}
+  footer .statue{font-size:26px;display:block;margin-bottom:8px}
+  footer b{color:var(--gold)}
+
+  @media(max-width:560px){
+    .live small{display:none}
+    .hero{padding:54px 0 40px}
+    .brand span{display:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="wrap">
+    <div class="brand">
+      <span class="statue">🏆</span>
+      <div><b>OSCAR ANTI-LACRAÇÃO</b><br><span>por Linhagem Geek</span></div>
+    </div>
+    <div class="live">
+      <span class="dot"></span>
+      <div><b id="voteCounter">0</b> <small>votos · ao vivo</small></div>
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="spot"></div>
+  <div class="wrap">
+    <div class="kicker">A premiação que o povo escolhe · Edição 2026</div>
+    <h1>OSCAR<br>ANTI-LACRAÇÃO</h1>
+    <div class="year">2 0 2 6</div>
+    <p class="sub">Chega de júri marrento decidindo por você. Aqui quem premia é o <b>Esquadrão Nerdola</b>. Escolha seus vencedores nas categorias abaixo — o resultado é revelado <b>ao vivo</b> com os Irmãos Alba.</p>
+    <div class="cta">
+      <button class="btn btn-gold" onclick="document.getElementById('vote').scrollIntoView()">▶ Votar agora</button>
+      <button class="btn btn-ghost" onclick="document.getElementById('parcial').scrollIntoView()">Ver parcial ao vivo</button>
+    </div>
+    <div class="badges">
+      <span class="badge"><i>⚡</i> Resultados em tempo real</span>
+      <span class="badge"><i>🗳️</i> Voto por categoria</span>
+      <span class="badge"><i>📲</i> Compartilhe seu voto</span>
+    </div>
+  </div>
+</header>
+
+<!-- VOTING -->
+<main class="wrap" id="vote">
+  <div class="section-label"><span>Cédula de Votação Oficial</span></div>
+
+  <div class="tabs" id="tabs"></div>
+
+  <div class="ballot-head">
+    <h2 id="catTitle"></h2>
+    <p><span class="total" id="catVotes">0</span> votos nesta categoria · clique no seu favorito</p>
+  </div>
+
+  <div class="ballot" id="ballot"><div class="grid" id="grid"></div></div>
+</main>
+
+<!-- LIVE LEADERBOARD -->
+<section class="pitch" id="parcial">
+  <div class="wrap">
+    <div class="section-label"><span>Parcial ao vivo · quem está ganhando agora</span></div>
+    <div class="board" id="board"></div>
+  </div>
+</section>
+
+<footer>
+  <span class="statue">🏆</span>
+  <b>OSCAR ANTI-LACRAÇÃO 2026</b> · a premiação votada pelo Esquadrão Nerdola<br>
+  Indicados ilustrativos — vencedores definidos pelo voto do público
+</footer>
+
+<div class="toast" id="toast">
+  <span class="statue">🏆</span>
+  <div><b id="toastTitle">Voto computado!</b><small id="toastSub">Esquadrão Nerdola agradece</small></div>
+</div>
+
+<script>
+const CATS = [
+  { id:'filme', em:'🎬', title:'Melhor Filme', sub:'Melhor Filme',
+    nominees:[
+      {t:'Sinners', g:'Terror', bg:'linear-gradient(160deg,#5e1414,#150404)'},
+      {t:'Superman', g:'Herói', bg:'linear-gradient(160deg,#13407a,#06101f)'},
+      {t:'F1: O Filme', g:'Ação', bg:'linear-gradient(160deg,#7a1f1f,#1a0606)'},
+      {t:'Missão: Impossível — A Sentença Final', g:'Ação', bg:'linear-gradient(160deg,#2c3e50,#0a0f14)'},
+      {t:'Avatar: Fogo e Cinzas', g:'Ficção', bg:'linear-gradient(160deg,#0f5a4a,#04140f)'},
+      {t:'Quarteto Fantástico: Primeiros Passos', g:'Herói', bg:'linear-gradient(160deg,#1f4e8a,#081424)'},
+    ]},
+  { id:'ator', em:'🎭', title:'Melhor Ator', sub:'Melhor Ator',
+    nominees:[
+      {t:'David Corenswet', e:'Superman', bg:'linear-gradient(160deg,#13407a,#06101f)'},
+      {t:'Michael B. Jordan', e:'Sinners', bg:'linear-gradient(160deg,#5e1414,#150404)'},
+      {t:'Brad Pitt', e:'F1: O Filme', bg:'linear-gradient(160deg,#7a1f1f,#1a0606)'},
+      {t:'Tom Cruise', e:'Missão: Impossível', bg:'linear-gradient(160deg,#2c3e50,#0a0f14)'},
+    ]},
+  { id:'atriz', em:'⭐', title:'Melhor Atriz', sub:'Melhor Atriz',
+    nominees:[
+      {t:'Rachel Brosnahan', e:'Superman', bg:'linear-gradient(160deg,#13407a,#06101f)'},
+      {t:'Vanessa Kirby', e:'Quarteto Fantástico', bg:'linear-gradient(160deg,#1f4e8a,#081424)'},
+      {t:'Ana de Armas', e:'Bailarina', bg:'linear-gradient(160deg,#4a1d4a,#140414)'},
+      {t:'Sydney Sweeney', e:'Eden', bg:'linear-gradient(160deg,#6a4a1a,#1a1204)'},
+    ]},
+  { id:'vilao', em:'😈', title:'Melhor Vilão', sub:'Melhor Vilão',
+    nominees:[
+      {t:'Lex Luthor', e:'Superman', bg:'linear-gradient(160deg,#0f5a3a,#04140d)'},
+      {t:'Galactus', e:'Quarteto Fantástico', bg:'linear-gradient(160deg,#5a3a0f,#140f04)'},
+      {t:'O Entidade', e:'Missão: Impossível', bg:'linear-gradient(160deg,#1a1a2c,#06060f)'},
+      {t:'Remmick', e:'Sinners', bg:'linear-gradient(160deg,#5e1414,#150404)'},
+    ]},
+  { id:'cena', em:'🍿', title:'Cena do Ano', sub:'Cena do Ano',
+    nominees:[
+      {t:'O voo do Superman no nascer do sol', e:'Superman', bg:'linear-gradient(160deg,#13407a,#06101f)'},
+      {t:'A ultrapassagem final', e:'F1: O Filme', bg:'linear-gradient(160deg,#7a1f1f,#1a0606)'},
+      {t:'A entrada do Galactus na Terra', e:'Quarteto Fantástico', bg:'linear-gradient(160deg,#1f4e8a,#081424)'},
+      {t:'O salto do avião', e:'Missão: Impossível', bg:'linear-gradient(160deg,#2c3e50,#0a0f14)'},
+    ]},
+  { id:'lacracao', em:'🤡', title:'Troféu Lacração — Maior Decepção', sub:'Troféu Lacração',
+    nominees:[
+      {t:'Branca de Neve', e:'O live-action', bg:'linear-gradient(160deg,#3a3a3a,#0c0c0c)'},
+      {t:'Capitão América: Admirável Mundo Novo', e:'', bg:'linear-gradient(160deg,#4a2a2a,#140808)'},
+      {t:'Thunderbolts*', e:'', bg:'linear-gradient(160deg,#3a2a4a,#0c0814)'},
+      {t:'Branca + reboots sem alma', e:'A indústria', bg:'linear-gradient(160deg,#444,#111)'},
+    ]},
+];
+
+// seed plausible vote distributions
+function seed(n){ const a=[]; let base=[]; for(let i=0;i<n;i++) base.push(8+Math.random()*100); return base; }
+const state = CATS.map(c=>({ votes:c.nominees.map(()=> Math.floor(900+Math.random()*9000)), chosen:null, revealed:false }));
+let current = 0;
+
+let globalTotal = state.reduce((s,c)=> s+c.votes.reduce((a,b)=>a+b,0), 0);
+
+const tabsEl=document.getElementById('tabs');
+const gridEl=document.getElementById('grid');
+const ballotEl=document.getElementById('ballot');
+const counterEl=document.getElementById('voteCounter');
+const catTitleEl=document.getElementById('catTitle');
+const catVotesEl=document.getElementById('catVotes');
+const toast=document.getElementById('toast');
+
+function fmt(n){ return n.toLocaleString('pt-BR'); }
+
+// animated counter
+let shownTotal=0;
+function tickCounter(target){
+  const step=()=>{ const diff=target-shownTotal; if(Math.abs(diff)<1){shownTotal=target;counterEl.textContent=fmt(target);return;} shownTotal+=Math.ceil(diff/12); counterEl.textContent=fmt(Math.floor(shownTotal)); requestAnimationFrame(step); };
+  step();
+}
+
+// ambient live votes
+setInterval(()=>{
+  const c=Math.floor(Math.random()*CATS.length);
+  const n=Math.floor(Math.random()*CATS[c].nominees.length);
+  const inc=Math.floor(1+Math.random()*4);
+  state[c].votes[n]+=inc; globalTotal+=inc;
+  tickCounter(globalTotal);
+  if(c===current && state[current].revealed) renderGrid();
+  if(c===current) catVotesEl.textContent=fmt(catTotal(current));
+  renderBoard();
+}, 1400);
+
+function catTotal(i){ return state[i].votes.reduce((a,b)=>a+b,0); }
+
+function renderTabs(){
+  tabsEl.innerHTML='';
+  CATS.forEach((c,i)=>{
+    const b=document.createElement('button');
+    b.className='tab'+(i===current?' active':'')+(state[i].chosen!==null?' voted':'');
+    b.innerHTML=`<span class="em">${c.em}</span>${c.title}<span class="done">✓</span>`;
+    b.onclick=()=>{ current=i; renderAll(); };
+    tabsEl.appendChild(b);
+  });
+}
+
+function renderGrid(){
+  const cat=CATS[current], st=state[current];
+  const total=catTotal(current);
+  const max=Math.max(...st.votes);
+  gridEl.innerHTML='';
+  ballotEl.className='ballot'+(st.revealed?' revealed':'');
+  cat.nominees.forEach((nm,i)=>{
+    const pct= total? Math.round(st.votes[i]/total*100):0;
+    const isLeader = st.revealed && st.votes[i]===max;
+    const card=document.createElement('div');
+    card.className='card'+(st.chosen===i?' chosen':'')+(isLeader?' leader':'');
+    card.style.animationDelay=(i*60)+'ms';
+    const titleBlock = nm.e!==undefined
+      ? `<div class="who"><h3>${nm.t}<span class="leader-tag">LÍDER</span></h3>${nm.e?`<em>${nm.e}</em>`:''}</div>`
+      : `<h3>${nm.t}<span class="leader-tag">LÍDER</span></h3>`;
+    card.innerHTML=`
+      <div class="poster" style="--bg:${nm.bg};background:${nm.bg}">
+        ${nm.g?`<span class="gen">${nm.g}</span>`:''}
+        ${titleBlock}
+      </div>
+      <div class="bar"><span style="width:${st.revealed?pct:0}%"></span></div>
+      <div class="meta">
+        <span class="vote"><span class="ic">${st.chosen===i?'✓':'+'}</span>${st.chosen===i?'Seu voto':'Votar'}</span>
+        <span class="pct">${pct}%</span>
+      </div>`;
+    card.onclick=()=>vote(i);
+    gridEl.appendChild(card);
+  });
+}
+
+const boardEl=document.getElementById('board');
+function renderBoard(){
+  boardEl.innerHTML='';
+  CATS.forEach((cat,ci)=>{
+    const st=state[ci], total=catTotal(ci);
+    let maxI=0; st.votes.forEach((v,i)=>{ if(v>st.votes[maxI]) maxI=i; });
+    const pct= total? Math.round(st.votes[maxI]/total*100):0;
+    const nm=cat.nominees[maxI];
+    const el=document.createElement('div');
+    el.className='lead';
+    el.innerHTML=`
+      <span class="em">${cat.em}</span>
+      <div class="info">
+        <div class="cat">${cat.title}</div>
+        <div class="win">${nm.t}</div>
+        <div class="lbar"><span style="width:${pct}%"></span></div>
+      </div>
+      <span class="pc">${pct}%</span>`;
+    boardEl.appendChild(el);
+  });
+}
+
+function renderAll(){
+  renderTabs();
+  catTitleEl.textContent=CATS[current].title;
+  catVotesEl.textContent=fmt(catTotal(current));
+  renderGrid();
+  renderBoard();
+}
+
+function vote(i){
+  const st=state[current];
+  if(st.chosen!==null) return; // voto único por categoria
+  st.chosen=i; st.revealed=true;
+  st.votes[i]+=1; globalTotal+=1;
+  tickCounter(globalTotal);
+  renderAll();
+  showToast(CATS[current].nominees[i].t, CATS[current].title);
+  // auto-advance hint: confetti-ish via toast only (keeps it clean)
+}
+
+let toastTimer;
+function showToast(name, cat){
+  document.getElementById('toastTitle').textContent='Voto computado em '+cat+'!';
+  document.getElementById('toastSub').textContent='Você escolheu: '+name;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>toast.classList.remove('show'),2600);
+}
+
+renderAll();
+tickCounter(globalTotal);
+</script>
+</body>
+</html>
